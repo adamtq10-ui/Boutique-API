@@ -8,11 +8,15 @@ const app = express();
 // Middleware باش يقرا JSON من الـ Body ديال Postman
 app.use(express.json());
 
-// Routes ديال الـ ressources
+// Routes ديال Adam
 app.use('/clients', require('./routes/clients'));
 app.use('/commandes', require('./routes/commandes'));
 app.use('/lignes-commande', require('./routes/lignes-commandes'));
 
+// Routes ديال صاحبك (Catalogue)
+app.use('/categories', require('./routes/categories'));
+app.use('/produits', require('./routes/produits'));
+app.use('/avis', require('./routes/avis'));
 
 // Route ديال التجريب (Test)
 app.get('/', (req, res) => {
@@ -25,5 +29,5 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`API lancée sur http://localhost:${PORT}`);
 });
