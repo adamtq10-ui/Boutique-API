@@ -5,6 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+<<<<<<< HEAD
 }
 
 model Categorie {
@@ -65,3 +66,8 @@ model Avis {
   produit     Produit  @relation(fields: [produitId], references: [id])
   produitId   Int
 }
+=======
+  url      = env("DATABASE_URL")
+}
+
+>>>>>>> origin/main
