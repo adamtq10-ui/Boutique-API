@@ -7,4 +7,35 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+model client {
+  id               Int        @id @default(autoincrement())
+  nom              String     @db.VarChar(100)
+  email            String     @db.VarChar(100)
+  ville            String?    @db.VarChar(100)
+  date_inscription DateTime   @default(dbgenerated("CURRENT_DATE")) @db.Date
+  commande         commande[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model commande {
+  id             Int              @id @default(autoincrement())
+  date_commande  DateTime         @default(dbgenerated("CURRENT_DATE")) @db.Date
+  statut         String           @default("en attente") @db.VarChar(20)
+  client_id      Int
+  client         client           @relation(fields: [client_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_commande_client")
+  ligne_commande ligne_commande[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model ligne_commande {
+  id            Int      @id @default(autoincrement())
+  quantite      Int
+  prix_unitaire Decimal  @db.Decimal(10, 2)
+  commande_id   Int
+  produit_id    Int
+  commande      commande @relation(fields: [commande_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_ligne_commande")
+  produit       produit  @relation(fields: [produit_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_ligne_produit")
+  @@unique([commande_id, produit_id], map: "uq_commande_produit")
+}
+
 
