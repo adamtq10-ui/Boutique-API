@@ -14,11 +14,11 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
-    "url": "https://github.com/aboubakrelboubkry844-sketch/boutique-API/issues"
+    "url": "https://github.com/adamtq10-ui/Boutique-API.git/issues"
   },
-  "homepage": "https://github.com/aboubakrelboubkry844-sketch/boutique-API#readme",
+  "homepage": "https://github.com/adamtq10-ui/Boutique-API.git#readme",
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "cors": "^2.8.6",
