@@ -8,6 +8,9 @@ const app = express();
 // Middleware باش يقرا JSON من الـ Body ديال Postman
 app.use(express.json());
 
+// باش يخدم الـ Front-end (Dashboard) من مجلد public/
+app.use(express.static('public'));
+
 // Routes ديال Adam
 app.use('/clients', require('./routes/clients'));
 app.use('/commandes', require('./routes/commandes'));
@@ -17,11 +20,6 @@ app.use('/lignes-commande', require('./routes/lignes-commandes'));
 app.use('/categories', require('./routes/categories'));
 app.use('/produits', require('./routes/produits'));
 app.use('/avis', require('./routes/avis'));
-
-// Route ديال التجريب (Test)
-app.get('/', (req, res) => {
-  res.json({ message: 'API Boutique khdama!' });
-});
 
 // Middlewares ديال الأخطاء (خاصهم يكونو فالآخر ديما)
 app.use(notFound);

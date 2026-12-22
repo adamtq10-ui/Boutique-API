@@ -27,39 +27,56 @@ Le serveur démarre sur http://localhost:3000.
 
 #	Ressource	Propriétaire	Endpoints prévus
 
-1	client	Adam	GET, POST, GET /:id, PATCH /:id, DELETE /:id
-2	commande	Adam	GET (avec filtrage ?statut= / ?client_id=), POST, GET /:id, PATCH /:id, DELETE /:id
-3	ligne_commande	Adam	GET (avec filtrage ?commande_id=), POST, GET /:id, PATCH /:id, DELETE /:id
-4	produit	[سمية صاحبك]	GET, POST, GET /:id, PATCH /:id, DELETE /:id
-5	categorie	[سمية صاحبك]	GET, POST, GET /:id, PATCH /:id, DELETE /:id
-6	avis	[سمية صاحبك]	GET, POST, GET /:id, PATCH /:id, DELETE /:id
-3. Liste des endpoints (Clients, Commandes, Lignes-Commande)
-Clients (/clients)
-GET /clients — Récupérer tous les clients (200)
-GET /clients/:id — Récupérer un client par ID (200, 404)
-POST /clients — Créer un nouveau client (201, 400)
-PATCH /clients/:id — Modifier un client (200, 400, 404)
-DELETE /clients/:id — Supprimer un client (200, 404)
-Commandes (/commandes)
-GET /commandes — Récupérer toutes les commandes (filtrage optionnel : ?statut=en attente&client_id=1) (200)
-GET /commandes/:id — Récupérer une commande par ID (200, 404)
-POST /commandes — Créer une commande (201, 400)
-PATCH /commandes/:id — Modifier une commande (200, 400, 404)
-DELETE /commandes/:id — Supprimer une commande (200, 404)
-Lignes de commande (/lignes-commande)
-GET /lignes-commande — Récupérer toutes les lignes de commande (filtrage optionnel : ?commande_id=1) (200)
-GET /lignes-commande/:id — Récupérer une ligne par ID (200, 404)
-POST /lignes-commande — Créer une ligne de commande (201, 400)
-PATCH /lignes-commande/:id — Modifier une ligne de commande (200, 400, 404)
-DELETE /lignes-commande/:id — Supprimer une ligne de commande (200, 404)
+Tableau de répartition des rôles — Boutique API
+Dev Backend • Projet de groupe (Binôme de 2 : Adam & Aboubker)
+Composition du groupe
+Membre A : Adam (ressources : client, commande, ligne_commande)
+Membre B : Aboubker (ressources : categorie, produit, avis)
+Tableau de répartition des ressources
+#
+Ressource
+Propriétaire
+Endpoints prévus
+1
+client
+ Adam
+GET /clients, POST /clients, GET /clients/:id, PATCH /clients/:id, DELETE /clients/:id
+2
+commande
+ Adam
+GET /commandes, POST /commandes, GET /commandes/:id, PATCH /commandes/:id, DELETE /commandes/:id (filtrage ex. ?statut=en attente)
+3
+ligne_commande
+ Adam
+GET /lignes-commande, POST /lignes-commande, GET /lignes-commande/:id, PATCH /lignes-commande/:id, DELETE /lignes-commande/:id
+4
+categorie
+ Aboubker
+GET /categories, POST /categories, GET /categories/:id, PATCH /categories/:id, DELETE /categories/:id
+5
+produit
+ Aboubker
+GET /produits, POST /produits, GET /produits/:id, PATCH /produits/:id, DELETE /produits/:id (filtrage/tri ex. ?categorieId=&tri=prix)
+6
+avis
+ Aboubker
+GET /avis, POST /avis, GET /avis/:id, PATCH /avis/:id, DELETE /avis/:id (filtrage ex. ?produitId=)
+
+Travail commun fait à deux
+Mise en place du projet (structure, package.json, .env, Git).
+
+Schéma Prisma global et migrations (validation du modèle complet, y compris les relations entre les ressources des deux membres).
+
+Intégration : brancher les routeurs dans server.js, gestionnaire 404 et middleware d'erreur centralisé ; relecture du code de l'autre.
+
+Validation des entrées (Zod) et codes de statut HTTP (200, 201, 400, 404).
+
+Livrables : dépôt Git (commits individuels), README.md, collection de tests (tests.http) et soutenance de ~10 min.
+
+
 4. Tests
 
 Les tests couvrant les codes 200, 201 (création valide), 400 (données invalides / validation Zod) et 404 (ID inconnu) sont disponibles dans le fichier tests.http à la racine du projet (utilisable avec l'extension REST Client sur VS Code ou Postman).
 
 ---
 
-ملي دير **`Ctrl + S`** لـ `README.md`، بقى لك غير **آخر خطوة** (رفع الكود لـ GitHub):
-```bash
-git add .
-git commit -m "feat: add clients, commandes, lignes-commande CRUD, tests.http and README"
-git push
