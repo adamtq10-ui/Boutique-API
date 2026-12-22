@@ -8,9 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/category.ts'
 export type * from './models/client.ts'
 export type * from './models/commande.ts'
 export type * from './models/ligne_commande.ts'
-export type * from './models/produit.ts'
 export type * from './commonInputTypes.ts'

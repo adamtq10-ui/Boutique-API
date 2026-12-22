@@ -233,7 +233,6 @@ export type ligne_commandeWhereInput = {
   commande_id?: Prisma.IntFilter<"ligne_commande"> | number
   produit_id?: Prisma.IntFilter<"ligne_commande"> | number
   commande?: Prisma.XOR<Prisma.CommandeScalarRelationFilter, Prisma.commandeWhereInput>
-  produit?: Prisma.XOR<Prisma.ProduitScalarRelationFilter, Prisma.produitWhereInput>
 }
 
 export type ligne_commandeOrderByWithRelationInput = {
@@ -243,7 +242,6 @@ export type ligne_commandeOrderByWithRelationInput = {
   commande_id?: Prisma.SortOrder
   produit_id?: Prisma.SortOrder
   commande?: Prisma.commandeOrderByWithRelationInput
-  produit?: Prisma.produitOrderByWithRelationInput
 }
 
 export type ligne_commandeWhereUniqueInput = Prisma.AtLeast<{
@@ -257,7 +255,6 @@ export type ligne_commandeWhereUniqueInput = Prisma.AtLeast<{
   commande_id?: Prisma.IntFilter<"ligne_commande"> | number
   produit_id?: Prisma.IntFilter<"ligne_commande"> | number
   commande?: Prisma.XOR<Prisma.CommandeScalarRelationFilter, Prisma.commandeWhereInput>
-  produit?: Prisma.XOR<Prisma.ProduitScalarRelationFilter, Prisma.produitWhereInput>
 }, "id" | "commande_id_produit_id">
 
 export type ligne_commandeOrderByWithAggregationInput = {
@@ -287,8 +284,8 @@ export type ligne_commandeScalarWhereWithAggregatesInput = {
 export type ligne_commandeCreateInput = {
   quantite: number
   prix_unitaire: runtime.Decimal | runtime.DecimalJsLike | number | string
+  produit_id: number
   commande: Prisma.commandeCreateNestedOneWithoutLigne_commandeInput
-  produit: Prisma.produitCreateNestedOneWithoutLigne_commandeInput
 }
 
 export type ligne_commandeUncheckedCreateInput = {
@@ -302,8 +299,8 @@ export type ligne_commandeUncheckedCreateInput = {
 export type ligne_commandeUpdateInput = {
   quantite?: Prisma.IntFieldUpdateOperationsInput | number
   prix_unitaire?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  produit_id?: Prisma.IntFieldUpdateOperationsInput | number
   commande?: Prisma.commandeUpdateOneRequiredWithoutLigne_commandeNestedInput
-  produit?: Prisma.produitUpdateOneRequiredWithoutLigne_commandeNestedInput
 }
 
 export type ligne_commandeUncheckedUpdateInput = {
@@ -325,6 +322,7 @@ export type ligne_commandeCreateManyInput = {
 export type ligne_commandeUpdateManyMutationInput = {
   quantite?: Prisma.IntFieldUpdateOperationsInput | number
   prix_unitaire?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  produit_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ligne_commandeUncheckedUpdateManyInput = {
@@ -440,52 +438,10 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type ligne_commandeCreateNestedManyWithoutProduitInput = {
-  create?: Prisma.XOR<Prisma.ligne_commandeCreateWithoutProduitInput, Prisma.ligne_commandeUncheckedCreateWithoutProduitInput> | Prisma.ligne_commandeCreateWithoutProduitInput[] | Prisma.ligne_commandeUncheckedCreateWithoutProduitInput[]
-  connectOrCreate?: Prisma.ligne_commandeCreateOrConnectWithoutProduitInput | Prisma.ligne_commandeCreateOrConnectWithoutProduitInput[]
-  createMany?: Prisma.ligne_commandeCreateManyProduitInputEnvelope
-  connect?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-}
-
-export type ligne_commandeUncheckedCreateNestedManyWithoutProduitInput = {
-  create?: Prisma.XOR<Prisma.ligne_commandeCreateWithoutProduitInput, Prisma.ligne_commandeUncheckedCreateWithoutProduitInput> | Prisma.ligne_commandeCreateWithoutProduitInput[] | Prisma.ligne_commandeUncheckedCreateWithoutProduitInput[]
-  connectOrCreate?: Prisma.ligne_commandeCreateOrConnectWithoutProduitInput | Prisma.ligne_commandeCreateOrConnectWithoutProduitInput[]
-  createMany?: Prisma.ligne_commandeCreateManyProduitInputEnvelope
-  connect?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-}
-
-export type ligne_commandeUpdateManyWithoutProduitNestedInput = {
-  create?: Prisma.XOR<Prisma.ligne_commandeCreateWithoutProduitInput, Prisma.ligne_commandeUncheckedCreateWithoutProduitInput> | Prisma.ligne_commandeCreateWithoutProduitInput[] | Prisma.ligne_commandeUncheckedCreateWithoutProduitInput[]
-  connectOrCreate?: Prisma.ligne_commandeCreateOrConnectWithoutProduitInput | Prisma.ligne_commandeCreateOrConnectWithoutProduitInput[]
-  upsert?: Prisma.ligne_commandeUpsertWithWhereUniqueWithoutProduitInput | Prisma.ligne_commandeUpsertWithWhereUniqueWithoutProduitInput[]
-  createMany?: Prisma.ligne_commandeCreateManyProduitInputEnvelope
-  set?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  disconnect?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  delete?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  connect?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  update?: Prisma.ligne_commandeUpdateWithWhereUniqueWithoutProduitInput | Prisma.ligne_commandeUpdateWithWhereUniqueWithoutProduitInput[]
-  updateMany?: Prisma.ligne_commandeUpdateManyWithWhereWithoutProduitInput | Prisma.ligne_commandeUpdateManyWithWhereWithoutProduitInput[]
-  deleteMany?: Prisma.ligne_commandeScalarWhereInput | Prisma.ligne_commandeScalarWhereInput[]
-}
-
-export type ligne_commandeUncheckedUpdateManyWithoutProduitNestedInput = {
-  create?: Prisma.XOR<Prisma.ligne_commandeCreateWithoutProduitInput, Prisma.ligne_commandeUncheckedCreateWithoutProduitInput> | Prisma.ligne_commandeCreateWithoutProduitInput[] | Prisma.ligne_commandeUncheckedCreateWithoutProduitInput[]
-  connectOrCreate?: Prisma.ligne_commandeCreateOrConnectWithoutProduitInput | Prisma.ligne_commandeCreateOrConnectWithoutProduitInput[]
-  upsert?: Prisma.ligne_commandeUpsertWithWhereUniqueWithoutProduitInput | Prisma.ligne_commandeUpsertWithWhereUniqueWithoutProduitInput[]
-  createMany?: Prisma.ligne_commandeCreateManyProduitInputEnvelope
-  set?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  disconnect?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  delete?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  connect?: Prisma.ligne_commandeWhereUniqueInput | Prisma.ligne_commandeWhereUniqueInput[]
-  update?: Prisma.ligne_commandeUpdateWithWhereUniqueWithoutProduitInput | Prisma.ligne_commandeUpdateWithWhereUniqueWithoutProduitInput[]
-  updateMany?: Prisma.ligne_commandeUpdateManyWithWhereWithoutProduitInput | Prisma.ligne_commandeUpdateManyWithWhereWithoutProduitInput[]
-  deleteMany?: Prisma.ligne_commandeScalarWhereInput | Prisma.ligne_commandeScalarWhereInput[]
-}
-
 export type ligne_commandeCreateWithoutCommandeInput = {
   quantite: number
   prix_unitaire: runtime.Decimal | runtime.DecimalJsLike | number | string
-  produit: Prisma.produitCreateNestedOneWithoutLigne_commandeInput
+  produit_id: number
 }
 
 export type ligne_commandeUncheckedCreateWithoutCommandeInput = {
@@ -532,45 +488,6 @@ export type ligne_commandeScalarWhereInput = {
   produit_id?: Prisma.IntFilter<"ligne_commande"> | number
 }
 
-export type ligne_commandeCreateWithoutProduitInput = {
-  quantite: number
-  prix_unitaire: runtime.Decimal | runtime.DecimalJsLike | number | string
-  commande: Prisma.commandeCreateNestedOneWithoutLigne_commandeInput
-}
-
-export type ligne_commandeUncheckedCreateWithoutProduitInput = {
-  id?: number
-  quantite: number
-  prix_unitaire: runtime.Decimal | runtime.DecimalJsLike | number | string
-  commande_id: number
-}
-
-export type ligne_commandeCreateOrConnectWithoutProduitInput = {
-  where: Prisma.ligne_commandeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ligne_commandeCreateWithoutProduitInput, Prisma.ligne_commandeUncheckedCreateWithoutProduitInput>
-}
-
-export type ligne_commandeCreateManyProduitInputEnvelope = {
-  data: Prisma.ligne_commandeCreateManyProduitInput | Prisma.ligne_commandeCreateManyProduitInput[]
-  skipDuplicates?: boolean
-}
-
-export type ligne_commandeUpsertWithWhereUniqueWithoutProduitInput = {
-  where: Prisma.ligne_commandeWhereUniqueInput
-  update: Prisma.XOR<Prisma.ligne_commandeUpdateWithoutProduitInput, Prisma.ligne_commandeUncheckedUpdateWithoutProduitInput>
-  create: Prisma.XOR<Prisma.ligne_commandeCreateWithoutProduitInput, Prisma.ligne_commandeUncheckedCreateWithoutProduitInput>
-}
-
-export type ligne_commandeUpdateWithWhereUniqueWithoutProduitInput = {
-  where: Prisma.ligne_commandeWhereUniqueInput
-  data: Prisma.XOR<Prisma.ligne_commandeUpdateWithoutProduitInput, Prisma.ligne_commandeUncheckedUpdateWithoutProduitInput>
-}
-
-export type ligne_commandeUpdateManyWithWhereWithoutProduitInput = {
-  where: Prisma.ligne_commandeScalarWhereInput
-  data: Prisma.XOR<Prisma.ligne_commandeUpdateManyMutationInput, Prisma.ligne_commandeUncheckedUpdateManyWithoutProduitInput>
-}
-
 export type ligne_commandeCreateManyCommandeInput = {
   id?: number
   quantite: number
@@ -581,7 +498,7 @@ export type ligne_commandeCreateManyCommandeInput = {
 export type ligne_commandeUpdateWithoutCommandeInput = {
   quantite?: Prisma.IntFieldUpdateOperationsInput | number
   prix_unitaire?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  produit?: Prisma.produitUpdateOneRequiredWithoutLigne_commandeNestedInput
+  produit_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ligne_commandeUncheckedUpdateWithoutCommandeInput = {
@@ -598,33 +515,6 @@ export type ligne_commandeUncheckedUpdateManyWithoutCommandeInput = {
   produit_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type ligne_commandeCreateManyProduitInput = {
-  id?: number
-  quantite: number
-  prix_unitaire: runtime.Decimal | runtime.DecimalJsLike | number | string
-  commande_id: number
-}
-
-export type ligne_commandeUpdateWithoutProduitInput = {
-  quantite?: Prisma.IntFieldUpdateOperationsInput | number
-  prix_unitaire?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  commande?: Prisma.commandeUpdateOneRequiredWithoutLigne_commandeNestedInput
-}
-
-export type ligne_commandeUncheckedUpdateWithoutProduitInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  quantite?: Prisma.IntFieldUpdateOperationsInput | number
-  prix_unitaire?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  commande_id?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type ligne_commandeUncheckedUpdateManyWithoutProduitInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  quantite?: Prisma.IntFieldUpdateOperationsInput | number
-  prix_unitaire?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  commande_id?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
 
 
 export type ligne_commandeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -634,7 +524,6 @@ export type ligne_commandeSelect<ExtArgs extends runtime.Types.Extensions.Intern
   commande_id?: boolean
   produit_id?: boolean
   commande?: boolean | Prisma.commandeDefaultArgs<ExtArgs>
-  produit?: boolean | Prisma.produitDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ligne_commande"]>
 
 export type ligne_commandeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -644,7 +533,6 @@ export type ligne_commandeSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   commande_id?: boolean
   produit_id?: boolean
   commande?: boolean | Prisma.commandeDefaultArgs<ExtArgs>
-  produit?: boolean | Prisma.produitDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ligne_commande"]>
 
 export type ligne_commandeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -654,7 +542,6 @@ export type ligne_commandeSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   commande_id?: boolean
   produit_id?: boolean
   commande?: boolean | Prisma.commandeDefaultArgs<ExtArgs>
-  produit?: boolean | Prisma.produitDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ligne_commande"]>
 
 export type ligne_commandeSelectScalar = {
@@ -668,22 +555,18 @@ export type ligne_commandeSelectScalar = {
 export type ligne_commandeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quantite" | "prix_unitaire" | "commande_id" | "produit_id", ExtArgs["result"]["ligne_commande"]>
 export type ligne_commandeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   commande?: boolean | Prisma.commandeDefaultArgs<ExtArgs>
-  produit?: boolean | Prisma.produitDefaultArgs<ExtArgs>
 }
 export type ligne_commandeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   commande?: boolean | Prisma.commandeDefaultArgs<ExtArgs>
-  produit?: boolean | Prisma.produitDefaultArgs<ExtArgs>
 }
 export type ligne_commandeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   commande?: boolean | Prisma.commandeDefaultArgs<ExtArgs>
-  produit?: boolean | Prisma.produitDefaultArgs<ExtArgs>
 }
 
 export type $ligne_commandePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ligne_commande"
   objects: {
     commande: Prisma.$commandePayload<ExtArgs>
-    produit: Prisma.$produitPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1086,7 +969,6 @@ readonly fields: ligne_commandeFieldRefs;
 export interface Prisma__ligne_commandeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   commande<T extends Prisma.commandeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.commandeDefaultArgs<ExtArgs>>): Prisma.Prisma__commandeClient<runtime.Types.Result.GetResult<Prisma.$commandePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  produit<T extends Prisma.produitDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.produitDefaultArgs<ExtArgs>>): Prisma.Prisma__produitClient<runtime.Types.Result.GetResult<Prisma.$produitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

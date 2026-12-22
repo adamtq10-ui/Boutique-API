@@ -18,11 +18,6 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
- * Model category
- * 
- */
-export type category = Prisma.categoryModel
-/**
  * Model client
  * 
  */
@@ -37,8 +32,3 @@ export type commande = Prisma.commandeModel
  * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
  */
 export type ligne_commande = Prisma.ligne_commandeModel
-/**
- * Model produit
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
- */
-export type produit = Prisma.produitModel

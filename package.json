@@ -4,7 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-  "div": "nodemon server.js",
+  "dev": "nodemon server.js",
   "start": "nodemon server.js"
   },
   "repository": {
@@ -14,7 +14,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
+  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/adamtq10-ui/Boutique-API.git/issues"
   },

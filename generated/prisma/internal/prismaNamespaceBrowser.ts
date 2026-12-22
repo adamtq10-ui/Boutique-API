@@ -49,11 +49,9 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 
 
 export const ModelName = {
-  category: 'category',
   client: 'client',
   commande: 'commande',
-  ligne_commande: 'ligne_commande',
-  produit: 'produit'
+  ligne_commande: 'ligne_commande'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -70,14 +68,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
-
-
-export const CategoryScalarFieldEnum = {
-  id: 'id',
-  libelle: 'libelle'
-} as const
-
-export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
 export const ClientScalarFieldEnum = {
@@ -110,17 +100,6 @@ export const Ligne_commandeScalarFieldEnum = {
 } as const
 
 export type Ligne_commandeScalarFieldEnum = (typeof Ligne_commandeScalarFieldEnum)[keyof typeof Ligne_commandeScalarFieldEnum]
-
-
-export const ProduitScalarFieldEnum = {
-  id: 'id',
-  libelle: 'libelle',
-  prix: 'prix',
-  stock: 'stock',
-  category_id: 'category_id'
-} as const
-
-export type ProduitScalarFieldEnum = (typeof ProduitScalarFieldEnum)[keyof typeof ProduitScalarFieldEnum]
 
 
 export const SortOrder = {

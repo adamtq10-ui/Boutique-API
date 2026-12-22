@@ -390,11 +390,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  category: 'category',
   client: 'client',
   commande: 'commande',
-  ligne_commande: 'ligne_commande',
-  produit: 'produit'
+  ligne_commande: 'ligne_commande'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -410,84 +408,10 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "client" | "commande" | "ligne_commande" | "produit"
+    modelProps: "client" | "commande" | "ligne_commande"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
-    category: {
-      payload: Prisma.$categoryPayload<ExtArgs>
-      fields: Prisma.categoryFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.categoryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.categoryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>
-        }
-        findFirst: {
-          args: Prisma.categoryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.categoryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>
-        }
-        findMany: {
-          args: Prisma.categoryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>[]
-        }
-        create: {
-          args: Prisma.categoryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>
-        }
-        createMany: {
-          args: Prisma.categoryCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.categoryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>[]
-        }
-        delete: {
-          args: Prisma.categoryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>
-        }
-        update: {
-          args: Prisma.categoryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>
-        }
-        deleteMany: {
-          args: Prisma.categoryDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.categoryUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.categoryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>[]
-        }
-        upsert: {
-          args: Prisma.categoryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$categoryPayload>
-        }
-        aggregate: {
-          args: Prisma.CategoryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCategory>
-        }
-        groupBy: {
-          args: Prisma.categoryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CategoryGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.categoryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CategoryCountAggregateOutputType> | number
-        }
-      }
-    }
     client: {
       payload: Prisma.$clientPayload<ExtArgs>
       fields: Prisma.clientFieldRefs
@@ -710,80 +634,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    produit: {
-      payload: Prisma.$produitPayload<ExtArgs>
-      fields: Prisma.produitFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.produitFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.produitFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>
-        }
-        findFirst: {
-          args: Prisma.produitFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.produitFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>
-        }
-        findMany: {
-          args: Prisma.produitFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>[]
-        }
-        create: {
-          args: Prisma.produitCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>
-        }
-        createMany: {
-          args: Prisma.produitCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.produitCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>[]
-        }
-        delete: {
-          args: Prisma.produitDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>
-        }
-        update: {
-          args: Prisma.produitUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>
-        }
-        deleteMany: {
-          args: Prisma.produitDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.produitUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.produitUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>[]
-        }
-        upsert: {
-          args: Prisma.produitUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$produitPayload>
-        }
-        aggregate: {
-          args: Prisma.ProduitAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateProduit>
-        }
-        groupBy: {
-          args: Prisma.produitGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProduitGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.produitCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProduitCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -823,14 +673,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const CategoryScalarFieldEnum = {
-  id: 'id',
-  libelle: 'libelle'
-} as const
-
-export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
-
-
 export const ClientScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
@@ -861,17 +703,6 @@ export const Ligne_commandeScalarFieldEnum = {
 } as const
 
 export type Ligne_commandeScalarFieldEnum = (typeof Ligne_commandeScalarFieldEnum)[keyof typeof Ligne_commandeScalarFieldEnum]
-
-
-export const ProduitScalarFieldEnum = {
-  id: 'id',
-  libelle: 'libelle',
-  prix: 'prix',
-  stock: 'stock',
-  category_id: 'category_id'
-} as const
-
-export type ProduitScalarFieldEnum = (typeof ProduitScalarFieldEnum)[keyof typeof ProduitScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1060,11 +891,9 @@ export interface PrismaClientOptions {
   omit?: GlobalOmitConfig
 }
 export type GlobalOmitConfig = {
-  category?: Prisma.categoryOmit
   client?: Prisma.clientOmit
   commande?: Prisma.commandeOmit
   ligne_commande?: Prisma.ligne_commandeOmit
-  produit?: Prisma.produitOmit
 }
 
 /* Types for Logging */
