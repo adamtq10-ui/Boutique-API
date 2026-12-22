@@ -1,0 +1,122 @@
+### ==========================================
+### 1. CLIENTS
+### ==========================================
+
+### GET - clients (200)
+GET http://localhost:3000/clients
+
+### POST - Création valide (201)
+POST http://localhost:3000/clients
+Content-Type: application/json
+
+{
+  "nom": "Adam",
+  "email": "adam.test@gmail.com",
+  "ville": "Agadir"
+}
+
+### POST - Donnée invalide (400)
+POST http://localhost:3000/clients
+Content-Type: application/json
+
+{
+  "nom": "A",
+  "email": "email-ghalat"
+}
+
+### GET - ID inconnu (404)
+GET http://localhost:3000/clients/9999
+
+### PATCH - client (200)
+PATCH http://localhost:3000/clients/1
+Content-Type: application/json
+
+{
+  "ville": "Casablanca"
+}
+
+### DELETE - client (200)
+DELETE http://localhost:3000/clients/1
+
+
+### ==========================================
+### 2. COMMANDES
+### ==========================================
+
+### GET - commandes (200)
+GET http://localhost:3000/commandes
+
+### GET - Filtrage statut (200)
+GET http://localhost:3000/commandes?statut=en attente
+
+### POST - Création valide (201)
+POST http://localhost:3000/commandes
+Content-Type: application/json
+
+{
+  "client_id": 1,
+  "statut": "en attente"
+}
+
+### POST - Donnée invalide (400)
+POST http://localhost:3000/commandes
+Content-Type: application/json
+
+{
+  "client_id": "ghalat"
+}
+
+### GET - ID inconnu (404)
+GET http://localhost:3000/commandes/9999
+
+### PATCH - commande (200)
+PATCH http://localhost:3000/commandes/1
+Content-Type: application/json
+
+{
+  "statut": "livree"
+}
+
+### DELETE - commande (200)
+DELETE http://localhost:3000/commandes/1
+
+
+### ==========================================
+### 3. LIGNES-COMMANDE
+### ==========================================
+
+### GET - lignes (200)
+GET http://localhost:3000/lignes-commande
+
+### POST - Création valide (201)
+POST http://localhost:3000/lignes-commande
+Content-Type: application/json
+
+{
+  "quantite": 2,
+  "prix_unitaire": 150.5,
+  "commande_id": 1,
+  "produit_id": 1
+}
+
+### POST - Donnée invalide (400)
+POST http://localhost:3000/lignes-commande
+Content-Type: application/json
+
+{
+  "quantite": -5
+}
+
+### GET - ID inconnu (404)
+GET http://localhost:3000/lignes-commande/9999
+
+### PATCH - ligne (200)
+PATCH http://localhost:3000/lignes-commande/1
+Content-Type: application/json
+
+{
+  "quantite": 5
+}
+
+### DELETE - ligne (200)
+DELETE http://localhost:3000/lignes-commande/1
