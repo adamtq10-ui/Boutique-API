@@ -14,7 +14,7 @@ const updateCommandeSchema = z.object({
   statut: z.string().min(2).max(20).optional(),
 });
 
-// GET /commandes (مع filtrage اختياري بالـ statut أو client_id)
+// GET /commandes
 router.get('/', async (req, res, next) => {
   try {
     const { statut, client_id } = req.query;
@@ -28,7 +28,7 @@ router.get('/', async (req, res, next) => {
       where,
       include: {
         client: true,
-        ligne_commande: { include: { produit: true } },
+        lignes: true,
       },
       orderBy: { id: 'desc' },
     });
@@ -49,7 +49,7 @@ router.get('/:id', async (req, res, next) => {
       where: { id },
       include: {
         client: true,
-        ligne_commande: { include: { produit: true } },
+        lignes: true,
       },
     });
 
@@ -73,7 +73,12 @@ router.post('/', async (req, res, next) => {
     }
 
     const commande = await prisma.commande.create({
-      data: parsed.data,
+      data: {
+        statut: parsed.data.statut,
+        client: {
+          connect: { id: parsed.data.client_id },
+        },
+      },
     });
 
     res.status(201).json(commande);

@@ -1,22 +1,23 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 
-// Middleware باش يقرا JSON من الـ Body ديال Postman
+// Middleware باش يقرا JSON من الـ Body
 app.use(express.json());
 
 // باش يخدم الـ Front-end (Dashboard) من مجلد public/
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes ديال Adam
 app.use('/clients', require('./routes/clients'));
 app.use('/commandes', require('./routes/commandes'));
 app.use('/lignes-commande', require('./routes/lignes-commandes'));
 
-// Routes ديال صاحبك (Catalogue)
+// Routes ديال Aboubker (Catalogue)
 app.use('/categories', require('./routes/categories'));
 app.use('/produits', require('./routes/produits'));
 app.use('/avis', require('./routes/avis'));

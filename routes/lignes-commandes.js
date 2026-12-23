@@ -25,11 +25,14 @@ router.get('/', async (req, res, next) => {
       where.commande_id = Number(commande_id);
     }
 
-    const lignes = await prisma.ligne_commande.findMany({
+        const lignes = await prisma.ligne_commande.findMany({
       where,
-      include: { commande: true, produit: true },
+      include: {
+        commande: true,
+      },
       orderBy: { id: 'desc' },
     });
+
 
     res.status(200).json(lignes);
   } catch (err) {

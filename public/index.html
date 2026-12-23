@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique API — Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header span { font-size: 0.85rem; color: var(--muted); }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+      z-index: 100;
+    }
+    .toast.ok { background: #16a34a; display: block; }
+    .toast.err { background: var(--danger); display: block; }
+
+    .empty { color: var(--muted); font-size: 0.9rem; padding: 12px 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Boutique API — Dashboard</h1>
+    <span>Connecté à http://localhost:3000</span>
+  </header>
+
+  <div class="container">
+    <div class="tabs" id="tabs"></div>
+
+    <div class="card">
+      <h2 id="form-title">Ajouter</h2>
+      <form id="create-form"></form>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span id="table-title">Liste</span>
+        <button class="tab-btn" onclick="loadData()">Actualiser</button>
+      </h2>
+      <div class="table-wrap" id="table-container"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const RESOURCES = {
+      categories: {
+        label: 'Catégories',
+        endpoint: '/categories',
+        fields: [
+          { name: 'libelle', label: 'Libellé', type: 'text', required: true }
+        ]
+      },
+      produits: {
+        label: 'Produits',
+        endpoint: '/produits',
+        fields: [
+          { name: 'libelle', label: 'Libellé', type: 'text', required: true },
+          { name: 'prix', label: 'Prix', type: 'number', step: '0.01', required: true },
+          { name: 'stock', label: 'Stock', type: 'number', required: true },
+          { name: 'categorieId', label: 'ID Catégorie', type: 'number', required: true }
+        ]
+      },
+      clients: {
+        label: 'Clients',
+        endpoint: '/clients',
+        fields: [
+          { name: 'nom', label: 'Nom', type: 'text', required: true },
+          { name: 'email', label: 'Email', type: 'email', required: true }
+        ]
+      },
+      commandes: {
+        label: 'Commandes',
+        endpoint: '/commandes',
+        fields: [
+          { name: 'client_id', label: 'ID Client', type: 'number', required: true },
+          { name: 'statut', label: 'Statut', type: 'text', required: false, placeholder: 'en attente' }
+        ]
+      },
+            'lignes-commande': {
+        label: 'Lignes commande',
+        endpoint: '/lignes-commande',
+        fields: [
+          { name: 'commande_id', label: 'ID Commande', type: 'number', required: true },
+          { name: 'produit_id', label: 'ID Produit', type: 'number', required: true },
+          { name: 'quantite', label: 'Quantité', type: 'number', required: true },
+          { name: 'prix_unitaire', label: 'Prix unitaire', type: 'number', step: '0.01', required: true }
+        ]
+      },
+
+      avis: {
+        label: 'Avis',
+        endpoint: '/avis',
+        fields: [
+          { name: 'note', label: 'Note (1-5)', type: 'number', required: true },
+          { name: 'commentaire', label: 'Commentaire', type: 'text', required: false },
+          { name: 'clientId', label: 'ID Client', type: 'number', required: true },
+          { name: 'produitId', label: 'ID Produit', type: 'number', required: true }
+        ]
+      }
+    };
+
+    let currentKey = 'categories';
+
+    function showToast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast ${type}`;
+      setTimeout(() => { el.className = 'toast'; }, 3000);
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = Object.entries(RESOURCES).map(([key, cfg]) => `
+        <button class="tab-btn ${key === currentKey ? 'active' : ''}" onclick="selectTab('${key}')">
+          ${cfg.label}
+        </button>
+      `).join('');
+    }
+
+    function selectTab(key) {
+      currentKey = key;
+      renderTabs();
+      renderForm();
+      loadData();
+    }
+
+    function renderForm() {
+      const cfg = RESOURCES[currentKey];
+      document.getElementById('form-title').textContent = `Ajouter — ${cfg.label}`;
+      document.getElementById('table-title').textContent = `Liste — ${cfg.label}`;
+
+      const form = document.getElementById('create-form');
+      form.innerHTML = cfg.fields.map(f => `
+        <div class="field">
+          <label for="f-${f.name}">${f.label}</label>
+          <input
+            id="f-${f.name}"
+            name="${f.name}"
+            type="${f.type}"
+            ${f.step ? `step="${f.step}"` : ''}
+            ${f.placeholder ? `placeholder="${f.placeholder}"` : ''}
+            ${f.required ? 'required' : ''}
+          />
+        </div>
+      `).join('') + `<button type="submit" class="btn btn-primary">Ajouter</button>`;
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const body = {};
+        cfg.fields.forEach(f => {
+          const val = document.getElementById(`f-${f.name}`).value;
+          if (val !== '') {
+            body[f.name] = f.type === 'number' ? Number(val) : val;
+          }
+        });
+
+        try {
+          const res = await fetch(cfg.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showToast(JSON.stringify(data.details || data.error || data), 'err');
+            return;
+          }
+          showToast('Ajouté avec succès !', 'ok');
+          form.reset();
+          loadData();
+        } catch (err) {
+          showToast('Erreur réseau', 'err');
+        }
+      };
+    }
+
+    async function loadData() {
+      const cfg = RESOURCES[currentKey];
+      const container = document.getElementById('table-container');
+      container.innerHTML = '<p class="empty">Chargement...</p>';
+
+      try {
+                const res = await fetch(cfg.endpoint);
+        const payload = await res.json();
+        const rows = Array.isArray(payload)
+          ? payload
+          : (payload.data || payload.lignes || payload.items || payload.results || []);
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          container.innerHTML = '<p class="empty">Aucune donnée trouvée.</p>';
+          return;
+        }
+
+        const cols = Object.keys(rows[0]).filter(k => typeof rows[0][k] !== 'object' || rows[0][k] === null);
+        container.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                ${cols.map(c => `<th>${c}</th>`).join('')}
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(row => `
+                <tr>
+                  ${cols.map(c => `<td>${row[c] ?? '-'}</td>`).join('')}
+                  <td><button class="btn btn-danger" onclick="removeItem(${row.id})">Supprimer</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        container.innerHTML = '<p class="empty">Erreur lors du chargement.</p>';
+      }
+    }
+
+    async function removeItem(id) {
+      if (!confirm('Supprimer cet élément ?')) return;
+      const cfg = RESOURCES[currentKey];
+      try {
+        const res = await fetch(`${cfg.endpoint}/${id}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const data = await res.json();
+          showToast(JSON.stringify(data.error || data), 'err');
+          return;
+        }
+        showToast('Supprimé !', 'ok');
+        loadData();
+      } catch (err) {
+        showToast('Erreur réseau', 'err');
+      }
+    }
+
+    selectTab('categories');
+  </script>
+</body>
+</html>
